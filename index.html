@@ -439,7 +439,8 @@ nav .lang {
   overflow: hidden;
 }
 nav .lang button {
-  padding: 0.45rem 0.8rem;
+  padding: 0.55rem 0.85rem;
+  min-height: 36px;
   font-family: var(--mono);
   font-size: 0.66rem;
   letter-spacing: 0.16em;
@@ -450,8 +451,106 @@ nav .lang button.active {
   background: var(--gold);
   color: var(--bg);
 }
+
+/* Mobile menu toggle (hamburger) — hidden on desktop */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.25s ease;
+}
+.nav-toggle:hover { border-color: var(--gold); }
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.35s var(--ease), opacity 0.25s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile drawer */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(82vw, 320px);
+  height: 100vh;
+  background: rgba(5, 5, 5, 0.97);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-left: 1px solid var(--line);
+  padding: 5.5rem 1.75rem 2rem;
+  z-index: 49;
+  transform: translateX(100%);
+  transition: transform 0.45s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+}
+.nav-drawer.open { transform: translateX(0); }
+.nav-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.85rem 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  transition: color 0.25s ease, padding-left 0.3s var(--ease);
+}
+.nav-drawer a:hover, .nav-drawer a:active {
+  color: var(--gold);
+  padding-left: 0.4rem;
+}
+.nav-drawer a.cta {
+  margin-top: 1.25rem;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 500;
+}
+.nav-drawer a.cta:hover {
+  background: var(--gold-b);
+  border-color: var(--gold-b);
+  padding-left: 0;
+}
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 48;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.nav-backdrop.open { opacity: 1; pointer-events: auto; }
+
 @media (max-width: 960px) {
   nav ul { display: none; }
+  nav.top .container { gap: 0.6rem; }
+  nav .right .btn-ghost { display: none; }
+  .nav-toggle { display: inline-flex; }
+}
+@media (max-width: 380px) {
+  nav .brand { font-size: 0.98rem; letter-spacing: 0.1em; }
+  nav.top { padding: 0.95rem 0; }
 }
 
 /* ============ Section shell ============ */
@@ -1993,9 +2092,25 @@ footer ul a:hover { color: var(--gold); }
         <button data-setlang="en">EN</button>
       </div>
       <a href="#contact" class="btn-ghost magnetic" data-magnetic data-i18n="nav.cta">Empezar</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </nav>
+
+<!-- Mobile nav drawer -->
+<div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+<aside class="nav-drawer" id="navDrawer" aria-label="Menú móvil" aria-hidden="true">
+  <a href="#method" data-i18n="nav.method">Método</a>
+  <a href="#flow" data-i18n="nav.flow">Proceso</a>
+  <a href="#anatomy" data-i18n="nav.anatomy">Anatomía</a>
+  <a href="#coach" data-i18n="nav.coach">Entrenador</a>
+  <a href="#evidence" data-i18n="nav.evidence">Alumnos</a>
+  <a href="#plans" data-i18n="nav.plans">Planes</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact" class="cta" data-i18n="nav.cta">Empezar</a>
+</aside>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
@@ -3368,6 +3483,44 @@ const I18N = {
     'footer.rights': 'All rights reserved', 'footer.site': 'Designed from Mendoza'
   }
 };
+
+/* ========== Mobile nav drawer ========== */
+(function mobileNav() {
+  const toggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('navDrawer');
+  const backdrop = document.getElementById('navBackdrop');
+  if (!toggle || !drawer || !backdrop) return;
+
+  const close = () => {
+    toggle.classList.remove('open');
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  };
+  const open = () => {
+    toggle.classList.add('open');
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+  };
+
+  toggle.addEventListener('click', () => {
+    if (drawer.classList.contains('open')) close(); else open();
+  });
+  backdrop.addEventListener('click', close);
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+  });
+  // Close if viewport grows past mobile breakpoint
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960 && drawer.classList.contains('open')) close();
+  });
+})();
 
 (function i18n() {
   const apply = (lang) => {
