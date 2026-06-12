@@ -1651,21 +1651,42 @@ section {
 .comparator {
   margin-top: clamp(2rem, 4vw, 3rem);
   border: 1px solid var(--line);
-  overflow: hidden;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+/* Subtle right-fade as scroll hint on mobile */
+.comparator::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 28px;
+  background: linear-gradient(90deg, transparent, var(--bg));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media (max-width: 900px) {
+  .comparator::after { opacity: 1; }
 }
 .comparator table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
-  min-width: 640px;
+  min-width: 560px;
 }
 .comparator th,
 .comparator td {
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 1.1rem;
   text-align: left;
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .comparator table { min-width: 480px; font-size: 0.82rem; }
+  .comparator th, .comparator td { padding: 0.75rem 0.85rem; }
 }
 .comparator th:last-child,
 .comparator td:last-child { border-right: none; }
@@ -1954,8 +1975,42 @@ footer ul a:hover { color: var(--gold); }
   .hero-meta { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
   .mitem .mitem-val { font-size: 1.6rem; }
   .hero-ctas { gap: 0.6rem; }
-  .btn { padding: 0.9rem 1.3rem; font-size: 0.68rem; }
+  .btn { padding: 0.95rem 1.3rem; font-size: 0.68rem; min-height: 44px; }
+  .btn-ghost { padding: 0.7rem 1rem; min-height: 40px; }
   .flow-detail { position: static; }
+}
+
+@media (max-width: 480px) {
+  /* Tighter padding so content does not crash against the edge */
+  :root { --pad: 1.1rem; }
+  .hero-title { font-size: clamp(2.2rem, 11vw, 2.8rem); }
+  .hero-sub { font-size: 0.98rem; margin-bottom: 2rem; }
+  .hero-meta { grid-template-columns: 1fr 1fr; gap: 0.75rem 1rem; padding-top: 1.6rem; }
+  .hero-meta .mitem:last-child { grid-column: 1 / -1; }
+  .mitem .mitem-val { font-size: 1.5rem; }
+  .mitem .mitem-lbl { font-size: 0.6rem; letter-spacing: 0.16em; }
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 0.7rem; margin-bottom: 2.5rem; }
+  .hero-ctas .btn { justify-content: center; }
+  .section-head { gap: 0.7rem; flex-wrap: wrap; }
+  .section-title { margin-bottom: 2rem; }
+  h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .interstitial-quote { font-size: clamp(1.25rem, 5.5vw, 1.6rem); }
+  /* Anatomy hotspots — full width chips */
+  .anatomy-hot { padding: 0.75rem 0.85rem; gap: 0.7rem; }
+  .anatomy-hot .tag { min-width: 44px; font-size: 0.6rem; }
+  .anatomy-hot .ttl { font-size: 0.98rem; }
+  .anatomy-hot .note { font-size: 0.55rem; letter-spacing: 0.12em; }
+  /* Plan cards */
+  .plan { padding: 1.5rem 1.3rem; }
+  /* Footer bottom row */
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+@media (max-width: 380px) {
+  .hero-title { font-size: 2rem; line-height: 1.05; }
+  .hero-sub { font-size: 0.94rem; }
+  .mitem .mitem-val { font-size: 1.35rem; }
+  h2 { font-size: 1.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
