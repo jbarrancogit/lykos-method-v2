@@ -4,3 +4,11 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+
+# Local dev / responsive audit (not part of deployed site)
+node_modules/
+package.json
+package-lock.json
+screenshots-before/
+screenshots-after/
+scripts/
