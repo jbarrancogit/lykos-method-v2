@@ -13,26 +13,31 @@
 <style>
 :root{--bg:#060606;--bg-2:#0b0b0b;--line:#1c1c1c;--line-2:#2a2a2a;--gold:#d4a94a;--gold-b:#f2c15e;--text:#f6f6f6;--text-2:#b0b0b0;--text-3:#6a6a6a;--display:"Fraunces",serif;--body:"Hanken Grotesk",sans-serif;--mono:"JetBrains Mono",monospace}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1.5rem}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(1.25rem,4vw,2rem) clamp(1rem,4vw,1.5rem);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:720px;margin:auto;display:grid;gap:2rem}
-.back{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);transition:color .3s ease}
+.wrap{width:100%;max-width:720px;margin:auto;display:grid;gap:clamp(1.4rem,4vw,2rem)}
+.back{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);transition:color .3s ease;padding:.45rem 0;min-height:44px;display:inline-flex;align-items:center}
 .back:hover{color:var(--gold)}
-h1{font-family:var(--display);font-weight:300;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;line-height:1.1}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(1.85rem,7vw,3rem);letter-spacing:-.03em;line-height:1.1}
 h1 em{font-style:italic;color:var(--gold-b)}
-.lead{color:var(--text-2);font-size:1.05rem;max-width:58ch}
+.lead{color:var(--text-2);font-size:clamp(.98rem,2.6vw,1.05rem);max-width:58ch}
 .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
 .eyebrow::before{content:"";width:1.8rem;height:1px;background:var(--gold)}
-.option{background:var(--bg-2);border:1px solid var(--line);padding:1.75rem;display:grid;gap:1rem;transition:border-color .3s ease}
+.option{background:var(--bg-2);border:1px solid var(--line);padding:clamp(1.25rem,4vw,1.75rem);display:grid;gap:1rem;transition:border-color .3s ease}
 .option:hover{border-color:var(--gold)}
-.option h3{font-family:var(--display);font-weight:300;font-size:1.5rem;letter-spacing:-.02em}
+.option h3{font-family:var(--display);font-weight:300;font-size:clamp(1.3rem,4.5vw,1.5rem);letter-spacing:-.02em}
 .option h3 em{color:var(--gold-b)}
 .option p{color:var(--text-2);font-size:.95rem}
-.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border:1px solid var(--gold);background:var(--gold);color:var(--bg);font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s ease;justify-self:start}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border:1px solid var(--gold);background:var(--gold);color:var(--bg);font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;transition:all .3s ease;justify-self:start;min-height:48px;line-height:1.2}
 .btn:hover{background:var(--gold-b);border-color:var(--gold-b)}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .foot{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--text-3);text-transform:uppercase}
+@media (max-width:480px){
+  .btn{justify-self:stretch;justify-content:center;width:100%;font-size:.66rem;padding:.95rem 1rem}
+  #cripto>div[style*="word-break"]{font-size:.66rem !important}
+}
 </style>
 </head>
 <body>
