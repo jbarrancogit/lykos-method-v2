@@ -1939,17 +1939,7 @@ footer ul a:hover { color: var(--gold); }
 }
 </script>
 
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX', {
-    page_title: 'Lykos Method — Home',
-    page_location: 'https://lykosmethodhealth.com/'
-  });
-</script>
+<!-- GA4 pendiente: agregar <script> de gtag con measurement ID real antes de re-habilitar analytics -->
 </head>
 <body>
 
@@ -2051,39 +2041,13 @@ footer ul a:hover { color: var(--gold); }
 
     <div class="hero-visual">
       <div class="hero-frame">
-        <svg class="portrait" viewBox="0 0 900 1125" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Enzo Nievas · retrato pendiente">
-          <defs>
-            <linearGradient id="pBg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#090909"/>
-              <stop offset="0.4" stop-color="#181209"/>
-              <stop offset="1" stop-color="#060606"/>
-            </linearGradient>
-            <radialGradient id="pGlow" cx="0.5" cy="0.38" r="0.55">
-              <stop offset="0" stop-color="#d4a94a" stop-opacity="0.22"/>
-              <stop offset="1" stop-color="#d4a94a" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="900" height="1125" fill="url(#pBg)"/>
-          <rect width="900" height="1125" fill="url(#pGlow)"/>
-          <!-- Abstract figure silhouette -->
-          <g transform="translate(450, 500)" stroke="#d4a94a" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="0" cy="-110" r="120" stroke-width="1.8" opacity="0.85"/>
-            <path d="M -50 -10 Q 0 25, 50 -10" opacity="0.6"/>
-            <path d="M 0 40 Q -42 55, -200 100 Q -255 140, -270 320"/>
-            <path d="M 0 40 Q 42 55, 200 100 Q 255 140, 270 320"/>
-            <path d="M -60 40 Q -40 180, -60 380" opacity="0.45"/>
-            <path d="M  60 40 Q  40 180,  60 380" opacity="0.45"/>
-          </g>
-          <text x="450" y="820" text-anchor="middle" font-family="'Fraunces', serif" font-style="italic" font-size="130" font-weight="300" fill="#d4a94a" opacity="0.14">Enzo</text>
-          <text x="450" y="1050" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="5" fill="#5a5a5a">RETRATO REAL PENDIENTE</text>
-        </svg>
+        <img class="portrait" src="enzo-logo-hero.jpg" alt="Lykos Method" width="900" height="1125" loading="eager" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
       </div>
       <div class="crosshair" aria-hidden="true"></div>
       <span class="corner tl"></span>
       <span class="corner tr"></span>
       <span class="corner bl"></span>
       <span class="corner br"></span>
-      <span class="plabel" data-i18n="hero.plabel">placeholder · retrato real pendiente</span>
       <span class="badge-live"><span class="dot"></span><span data-i18n="hero.live">en vivo · ES/EN</span></span>
       <span class="callout c1">
         <span class="line"></span>
@@ -2344,32 +2308,9 @@ footer ul a:hover { color: var(--gold); }
 
     <div class="coach-layout">
       <div class="coach-photo reveal">
-        <svg viewBox="0 0 900 1125" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Retrato placeholder de Enzo Nievas">
-          <defs>
-            <linearGradient id="coachBg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#080808"/>
-              <stop offset="0.4" stop-color="#14100a"/>
-              <stop offset="1" stop-color="#080808"/>
-            </linearGradient>
-            <radialGradient id="coachGlow" cx="0.5" cy="0.42" r="0.55">
-              <stop offset="0" stop-color="#d4a94a" stop-opacity="0.16"/>
-              <stop offset="1" stop-color="#d4a94a" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="900" height="1125" fill="url(#coachBg)"/>
-          <rect width="900" height="1125" fill="url(#coachGlow)"/>
-          <g transform="translate(450, 520)" stroke="#d4a94a" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="0" cy="-80" r="115" stroke-width="1.8"/>
-            <path d="M -45 -5 Q 0 30, 45 -5" opacity="0.55"/>
-            <path d="M 0 45 Q -38 58, -190 95 Q -240 135, -255 300"/>
-            <path d="M 0 45 Q 38 58, 190 95 Q 240 135, 255 300"/>
-          </g>
-          <text x="450" y="820" text-anchor="middle" font-family="'Fraunces', serif" font-style="italic" font-size="130" font-weight="300" fill="#d4a94a" opacity="0.18">Enzo</text>
-          <text x="450" y="1050" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" letter-spacing="5" fill="#5a5a5a">RETRATO REAL PENDIENTE</text>
-        </svg>
+        <img src="enzo-retrato.jpg" alt="Enzo Nievas - entrenador Lykos Method" width="900" height="1125" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
         <span class="corner tl"></span>
         <span class="corner br"></span>
-        <span class="plabel" data-i18n="coach.plabel">placeholder · retrato real pendiente</span>
       </div>
 
       <div class="coach-bio reveal d1">
@@ -2832,8 +2773,8 @@ footer ul a:hover { color: var(--gold); }
       <h4 data-i18n="footer.legal">Legal</h4>
       <ul>
         <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
-        <li><a href="#plans" data-i18n="footer.terms">Términos</a></li>
-        <li><a href="#plans" data-i18n="footer.privacy">Privacidad</a></li>
+        <li><a href="terminos.html" data-i18n="footer.terms">Términos</a></li>
+        <li><a href="privacidad.html" data-i18n="footer.privacy">Privacidad</a></li>
       </ul>
     </div>
   </div>
@@ -3163,7 +3104,6 @@ const I18N = {
     'hero.meta1': 'Intensidades — alta, media, baja',
     'hero.meta2': 'Desde cualquier país, tu huso horario',
     'hero.meta3': 'Regla — salud siempre primero',
-    'hero.plabel': 'placeholder · retrato real pendiente',
     'hero.live': 'en vivo · ES/EN',
     'hero.cal1': 'Biomecánica aplicada', 'hero.cal2': 'Fuerza inteligente', 'hero.scroll': 'Scroll',
     'method.eyebrow': 'El método · cinco pilares',
@@ -3210,7 +3150,6 @@ const I18N = {
     'coach.quote': '"Mi trabajo no es llevarte al límite. Es llevarte a tu potencial, sin romperte en el camino."',
     'coach.cred1': 'Profesor de EF', 'coach.cred2': 'Especialización en salud', 'coach.cred3': 'Mendoza, AR',
     'coach.cred4': 'Alumnos online', 'coach.cred5': 'ES / EN',
-    'coach.plabel': 'placeholder · retrato real pendiente',
     'coach.qatitle': 'Preguntale a Enzo directo por WhatsApp',
     'coach.q1': '¿Puedo entrenar con una lesión?',
     'coach.q2': 'Nunca entrené en serio, ¿por dónde empiezo?',
@@ -3302,7 +3241,6 @@ const I18N = {
     'hero.meta1': 'Intensities — high, mid, low',
     'hero.meta2': 'Any country, any timezone',
     'hero.meta3': 'Rule — health always first',
-    'hero.plabel': 'placeholder · real portrait pending',
     'hero.live': 'live · ES/EN',
     'hero.cal1': 'Applied biomechanics', 'hero.cal2': 'Intelligent strength', 'hero.scroll': 'Scroll',
     'method.eyebrow': 'The method · five pillars',
@@ -3349,7 +3287,6 @@ const I18N = {
     'coach.quote': '"My job is not to push you to the limit. It\'s to take you to your potential without breaking you along the way."',
     'coach.cred1': 'PE Teacher', 'coach.cred2': 'Health specialization', 'coach.cred3': 'Mendoza, AR',
     'coach.cred4': 'Online athletes', 'coach.cred5': 'ES / EN',
-    'coach.plabel': 'placeholder · real portrait pending',
     'coach.qatitle': 'Ask Enzo directly on WhatsApp',
     'coach.q1': 'Can I train with an injury?',
     'coach.q2': 'Never trained seriously — where do I start?',
@@ -3574,26 +3511,7 @@ const I18N = {
   }
 })();
 
-/* ========== GA4 event tracking ========== */
-(function tracking() {
-  if (typeof gtag !== 'function') return;
-  document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
-    a.addEventListener('click', () => {
-      gtag('event', 'whatsapp_click', { event_category: 'engagement', event_label: a.getAttribute('href') });
-    });
-  });
-  document.querySelectorAll('.plan .btn').forEach(a => {
-    a.addEventListener('click', () => {
-      const plan = a.closest('.plan')?.dataset.plan || 'unknown';
-      gtag('event', 'plan_cta', { event_category: 'conversion', event_label: 'plan_' + plan });
-    });
-  });
-  document.querySelectorAll('.lang button').forEach(b => {
-    b.addEventListener('click', () => {
-      gtag('event', 'lang_switch', { event_category: 'ui', event_label: b.dataset.setlang });
-    });
-  });
-})();
+/* GA4 event tracking pendiente: re-enganchar listeners cuando haya measurement ID real */
 
 </script>
 </body>
